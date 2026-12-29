@@ -1,0 +1,21 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Elliptic.Paper.unstable_two",
+    "Elliptic.Paper.unstable_three",
+    "Elliptic.Paper.rational_realization",
+    "Elliptic.Paper.simultaneous_two",
+    "Elliptic.Paper.simultaneous_three",
+    "Elliptic.Paper.simultaneous_rational",
+    "Elliptic.Paper.stable_two",
+    "Elliptic.Paper.arithmetic_criterion",
+    "Elliptic.Paper.uniform_hit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
