@@ -1,0 +1,510 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={An Explicit Polynomial Hamiltonian's Equilibrium Is Unstable Exactly When Rationals Approximate Its Irrational Frequency Ratio Faster Than Every Exponential Rate},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Instability of an explicit polynomial Hamiltonian]{An Explicit Polynomial Hamiltonian's Equilibrium Is Unstable Exactly When Rationals Approximate Its Irrational Frequency Ratio Faster~Than~Every~Exponential~Rate}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37J25; Secondary 37J40, 70H14, 70K45}
+\keywords{elliptic equilibrium, Lyapunov stability, polynomial Hamiltonian systems, KAM tori, small divisors, resonant averaging, twist maps, Liouville frequencies}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25748217}{December 29, 2026, 10:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JJDPC.LTSSN}{mathpreprints.org/JJDPC.LTSSN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We study an explicit polynomial Hamiltonian of degree ten with two degrees of freedom. It has an elliptic equilibrium with frequencies $\alpha$ and $-1$, where $\alpha>0$ is irrational. We prove that this equilibrium is Lyapunov unstable if and only if $\alpha$ is approximated by rational numbers faster than every exponential rate, that is, if and only if $\limsup_{q\to\infty} q^{-1}\log(1/\operatorname{dist}(q\alpha,\mathbb{Z}))=\infty$. The unstable parameters form a residual set of Lebesgue measure zero. For each of them, orbits that start arbitrarily close to the equilibrium reach arbitrarily large distances, although analytic invariant tori have density one at the equilibrium. The same criterion holds for a polynomial variant of degree at most $18$ whose solutions all exist for all time. In three degrees of freedom, for every nonresonant frequency vector whose entries do not all have the same sign, we construct a polynomial Hamiltonian of degree at most $12$ with the same instability. This includes Diophantine frequency vectors. The proof of instability averages over a resonance on energy levels close to that of the equilibrium, and the proof of stability finds an invariant circle of a high iterate of the return map.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JJDPC.LTSSN}{mathpreprints.org/JJDPC.LTSSN} and \href{https://github.com/david44hello/paper_polynomial_hamiltonian_instability/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 10:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25748217}{doi:10.5281/zenodo.25748217} (latest \href{https://doi.org/10.5281/zenodo.25748216}{25748216}) \textperiodcentered{} \href{https://github.com/david44hello/paper_polynomial_hamiltonian_instability/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_polynomial_hamiltonian_instability/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}
+
+Let the origin be an equilibrium of a Hamiltonian $H$ with $n$ degrees of freedom. It is \emph{elliptic} if in suitable linear canonical coordinates $(q_j,p_j)$ the quadratic part of $H$ is $\omega_1I_1+\dots+\omega_nI_n$ with $I_j=(q_j^2+p_j^2)/2$ and nonzero frequencies $\omega_j$. We call the equilibrium \emph{nonresonant} if the frequencies $\omega_1,\dots,\omega_n$ are linearly independent over the rational numbers. If all $\omega_j$ have the same sign, then energy conservation makes the equilibrium Lyapunov stable: solutions that start close enough to it stay close to it. For frequencies of both signs this is a delicate question. KAM theory often shows that most points near the equilibrium lie on invariant tori, but in general this leaves room for exceptional orbits. For a nonresonant analytic elliptic equilibrium in two degrees of freedom, Arnold's isoenergetic nondegeneracy condition, which holds generically, ensures Lyapunov stability by means of invariant tori on nearby energy surfaces \cite[Remark~1]{Fayad}. An unstable analytic example must violate this condition. Fayad \cite[Theorem~A]{Fayad} constructed real entire Hamiltonians with unstable equilibria for some nonresonant frequency vectors in three degrees of freedom, and for all frequency vectors of mixed signs in at least four. Two degrees of freedom, and three with Diophantine frequencies, were left open there. In the Gevrey class, which is larger than the analytic one, Trujillo \cite{Trujillo} constructed unstable equilibria with two degrees of freedom for every frequency vector of mixed signs. In at least five degrees of freedom, Fayad, Paradela, Saprykina and Seara \cite{FPSS} prove instability after arbitrarily small analytic perturbations that preserve any prescribed finite order of the Birkhoff normal form, for an open dense set of integrable Hamiltonians with fixed nonzero frequencies of mixed signs.
+
+This paper studies explicit polynomials. For two degrees of freedom and $\alpha>0$ put
+\begin{equation}\label{eq:the-family}
+ L_\alpha=\alpha I_1-I_2,\qquad
+ B_j=(1-q_jp_j)^2+q_j^4,\qquad
+ H_\alpha=L_\alpha B_1B_2 .
+\end{equation}
+The polynomial $H_\alpha$ has degree ten, and its quadratic part is $L_\alpha$. We also use a variant of degree at most $18$,
+\begin{equation}\label{eq:the-variant}
+ \widehat H_\alpha=L_\alpha B_1B_2+(1+\alpha I_1+I_2)^7L_\alpha^2 .
+\end{equation}
+For irrational $\alpha$ the origin is a nonresonant elliptic equilibrium of both. We say that the origin is \emph{unstable with arbitrarily large excursions} if for every $\epsilon,R>0$ some solution starts at distance less than $\epsilon$ from the origin and reaches distance greater than $R$ in finite positive time. The solution may depend on $\epsilon$ and $R$. A vector $\omega$ is \emph{Diophantine} if for some $\gamma,\tau>0$ we have $|k\cdot\omega|\ge\gamma|k|^{-\tau}$ for all nonzero integer vectors $k$. A \emph{KAM torus} is an invariant Lagrangian torus on which the flow is conjugate to a linear flow with Diophantine frequency vector. Such tori have \emph{density one} at the origin if the part of the ball of radius $\delta$ about the origin that they fill has relative measure tending to one as $\delta\to0$. The \emph{Birkhoff normal form} is the formal power series in the actions $I_j$ to which a formal canonical change of coordinates brings $H$. A set is \emph{residual} if it contains a countable intersection of dense open sets. We write $\operatorname{dist}(x,\mathbb Z)$ for the distance from $x$ to the nearest integer.
+
+\begin{theorem}[Two degrees of freedom]\label{thm:two}
+Let $\alpha>0$ be irrational, and let $H$ be $H_\alpha$ or $\widehat H_\alpha$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item The origin is Lyapunov unstable for $H$ if and only if
+\begin{equation}\label{eq:very-good-ratios}
+ \limsup_{q\to\infty}\frac1q
+      \log\frac1{\operatorname{dist}(q\alpha,\mathbb Z)}=\infty ,
+\end{equation}
+where $q$ runs through the positive integers.
+\item If \eqref{eq:very-good-ratios} holds, then the origin is unstable with arbitrarily large excursions, and real analytic KAM tori have density one there.
+\item The set of irrational $\alpha>0$ with \eqref{eq:very-good-ratios} is residual in $(0,\infty)$ and has Lebesgue measure zero.
+\item All solutions of $\widehat H_\alpha$ exist for all time. On the energy level $H_\alpha=0$ both $I_1$ and $I_2$ are constant along solutions of $H_\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Three degrees of freedom]\label{thm:three}
+Let $\omega\in\mathbb R^3$ be nonresonant, with entries that do not all have the same sign.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item There is a polynomial Hamiltonian of degree at most $12$ for which the origin is an elliptic equilibrium with frequency vector $\omega$, unstable with arbitrarily large excursions. Its Birkhoff normal form has a nonsingular Hessian in the actions at zero, and real analytic KAM tori have density one at the origin.
+\item There is such a Hamiltonian of degree at most $22$ all of whose solutions exist for all time.
+\item For the Diophantine vector $\omega=(\sqrt2,-1,\sqrt3)$ the Hamiltonian in \textup{(a)} can be chosen to have rational coefficients after a linear symplectic change of coordinates.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:two} is an exact criterion within the two families \eqref{eq:the-family} and \eqref{eq:the-variant}. It does not decide the stability of other Hamiltonians with the same frequencies. Arnold's condition fails for both families, since the quartic term of the Birkhoff normal form is zero for $H_\alpha$ and $L_\alpha^2$ for $\widehat H_\alpha$. In both theorems the excursions are finite, and we do not claim that a single orbit is unbounded.
+
+The proof of instability takes the energy $h$ as the small parameter. After division by the positive factor $B=B_1B_2$ the motion on the level $H_\alpha=h$ is that of $L_\alpha-h/B$, up to a change of time. At a rational ratio close to $\alpha$, the average of $1/B$ over the resonant rotation is an explicit Poisson kernel, and following one of its level curves carries $I_1$ from a small value to a large one. This takes a time that is exponentially long in the denominator, and \eqref{eq:very-good-ratios} guarantees rational ratios close enough to $\alpha$ for that long. When \eqref{eq:very-good-ratios} fails, two steps of averaging are possible on every small nonzero energy level. They leave a twist of second order in $h$, and an invariant circle of a high iterate of the return map blocks the passage. In three degrees of freedom the conserved action $I_3$ tunes the ratio of the first two frequencies to an exact rational number.
+
+During the preparation and submission of this manuscript, we learned that Bo Chen \cite{Chen2,Chen3} had constructed unstable equilibria in both of these settings, and our proof of instability builds on an idea from \cite{Chen3}. Our result covers far more frequencies, with explicit polynomials: it decides exactly which ratios are unstable in a family with two degrees of freedom, and it reaches every nonresonant vector of mixed signs in three degrees of freedom. Specifically, Chen constructs a Hamiltonian with two degrees of freedom that is analytic near the origin for some irrational ratio \cite{Chen2}, and a rational function with three degrees of freedom for the frequency vector $(\sqrt2,-1,\sqrt3)$ \cite{Chen3}. In both cases the orbits leave a fixed ball. In \cite{Chen2} they do so on the zero energy level, where the actions of our $H_\alpha$ are constant, while our orbits lie on nearby energy levels. The idea that we take from \cite[Sections~2--5]{Chen3} is to use the reduced energy as the small parameter while another action tunes a resonance. What we add to it is a positive polynomial factor whose reciprocal has an explicit resonant average for all positive actions, and an estimate for the drift of this average that tolerates a small detuning. In two degrees of freedom the auxiliary action can then be dispensed with. The stability half of Theorem~\ref{thm:two} uses a different argument.
+
+\section{Long excursions near a resonance}\label{sec:excursions}
+
+Write $z_j=q_j-i p_j=\sqrt{2I_j}\,e^{i\theta_j}$, with $\dot\theta_j=H_{I_j}$ and
+$\dot I_j=-H_{\theta_j}$ off the axes. In this notation
+\[
+ B_j=1+2I_j^2+\operatorname{Im}(z_j^2)+I_j\operatorname{Re}(z_j^2),
+ \qquad B=B_1B_2 ,
+\]
+because $\operatorname{Im}(z_j^2)=-2q_jp_j$, $I_j\operatorname{Re}(z_j^2)=(q_j^4-p_j^4)/2$ and $2I_j^2=(q_j^2+p_j^2)^2/2$.
+
+\paragraph{Energy reduction.}
+Consider two active degrees of freedom with Hamiltonian
+\begin{equation}\label{eq:active-ell}
+ H=L B+C L^2,\qquad L=\nu(\alpha I_1-I_2),
+\end{equation}
+where $\nu>0$ is fixed, $\alpha$ ranges in a compact subinterval
+of $(0,\infty)$, and $C$ is a fixed nonnegative polynomial in
+the actions, possibly zero.
+The identity
+\[
+ (1+2I_j^2)^2-4I_j^2(1+I_j^2)=1
+\]
+shows that $B_j>0$. On each compact positive action rectangle
+times the angle torus, the small root of $B\ell+C\ell^2=h$
+satisfies $\ell_h=h/B+O(h^2)$ with all fixed derivatives as $h\to0$.
+This follows by the implicit function theorem or the formula
+$2h/(B+\sqrt{B^2+4Ch})$. There is an exact identity
+\[
+ H-h=(L-\ell_h)\big(B+C(L+\ell_h)\big).
+\]
+On $L=\ell_h$, the second factor equals $\sqrt{B^2+4Ch}>0$ for
+$h>0$. The two Hamiltonian flows of $H$ and $L-\ell_h$ on this
+branch consequently trace the same arcs, with finite forward
+times corresponding on compact sets.
+
+\paragraph{The resonant average.}
+Let $p/q>0$ be reduced and write $\Delta=\alpha-p/q$.
+The flow of $L_0=\nu((p/q)I_1-I_2)$ translates the angles by
+$t(\nu p/q,-\nu)$ and has period $T=2\pi q/\nu$.
+Put $W=1/B$ and let $\overline W$ denote its time average over
+this flow. With
+\[
+ d_j=-\frac{I_j(I_j-i)}{1+I_j^2},\qquad
+ |d_j|=\frac{I_j}{\sqrt{1+I_j^2}}<1,
+\]
+the reciprocal of $B_j$ is the Poisson kernel
+\[
+ \frac{1-|d_j|^2}{|1-d_j e^{2i\theta_j}|^2}
+ =1+2\operatorname{Re}\sum_{k\ge1}d_j^k e^{2ik\theta_j}.
+\]
+In the product the surviving frequency pairs in the doubled angles
+are precisely the integer multiples of $(q,p)$. Therefore
+\begin{equation}\label{eq:ell-poisson}
+ \overline W=\frac{1-A^2}{1+A^2-2A\cos\psi},\qquad
+ Ae^{i\psi}=d_1^q d_2^p e^{2i(q\theta_1+p\theta_2)} .
+\end{equation}
+The series converge absolutely on each such compact set.
+All fixed derivatives of $\overline W$ there are bounded independently
+of $p,q$, since averaging translates the angles while fixing the actions.
+
+\paragraph{Uniform excursion estimate on a fixed rectangle.}
+Given $0<u<v$, we show that for some $D>0$ and all sufficiently large
+$q$ with $|\Delta|\le e^{-8Dq}$ there is a trajectory from $I_1=u$
+to $I_1=v$, with $I_2=\alpha I_1+O(e^{-4Dq})$ throughout.
+The constants can be taken uniform in $\alpha$ on the chosen compact
+interval. Use a closed positive action rectangle containing every
+segment $I_1\in[u,v]$, $I_2=\alpha I_1$ in its interior, with a
+fixed margin, and work also on a slightly larger positive rectangle.
+Since $p/q$ remains bounded and $|d_j|$ is bounded away from zero
+and one there, choose $D>0$ so that
+\[
+ \lambda=e^{-Dq}\le A\le 1/4
+\]
+for all large $q$. Set $h=\lambda^4$.
+Start with $I_1=u$, $I_2=\alpha u$, and choose angles so that
+$\cos\psi=A$, $\sin\psi<0$. Then $\overline W=1$.
+Keep these angles and adjust $I_2$ by $O(h)$ to solve $L=\ell_h$,
+using $\partial_{I_2}(L-\ell_h)=-\nu+O(h)$. This changes
+$\overline W$ by $O(h)$ and the phase by $O(qh)$, since the
+arguments of $d_j$ have bounded derivatives on the rectangle.
+
+In the frame rotating with $L_0$, use the time $t$ of $L-\ell_h$
+and denote the action-angle state by $y$. The equation becomes
+\[
+ \dot y=h f(t,y)+O(h^2),\qquad
+ f(t,y)=X_{-W\circ\Phi^t_{L_0}}(y),\qquad
+ \overline f=X_{-\overline W}.
+\]
+Here $X$ denotes a Hamiltonian field, and the error includes
+$\nu\Delta I_1$ in the Hamiltonian since $|\Delta|\le h^2$.
+The field $f$ and its first state derivatives are uniformly bounded
+and $T$-periodic in time. Until first exit from the rectangle, on
+any full block of duration $T$, starting at $y_0$,
+\begin{equation}\label{eq:ell-block}
+ y(T)-y_0=hT\overline f(y_0)+O(h^2 T^2)
+\end{equation}
+with time reset at the block start, using angle lifts.
+Indeed the whole block moves by $O(hT)$, so freezing $y$ in
+the integral costs $O(h^2T^2)$. Since $d\overline W(\overline f)=0$,
+Taylor's theorem gives change $O(h^2T^2)$ in $\overline W$ per
+full block. A partial block costs $O(hT)$. Up to time
+$T_*=(v-u+1)/(h\lambda)$ or exit, whichever comes first, this gives
+\[
+ |\overline W-1|=O(h+hT+h^2TT_*)=O(q\lambda^3)=o(\lambda).
+\]
+These estimates hold also at intermediate times. The rotating frame
+does not change $I_j$ or $\psi$. From \eqref{eq:ell-poisson},
+$|\cos\psi-A|=o(1)$, so $\sin\psi$ stays negative with magnitude
+at least $1/2$. The first action component of $\overline f$ is
+\[
+ \partial_{\theta_1}\overline W
+ =\frac{-4q A(1-A^2)\sin\psi}{(1+A^2-2A\cos\psi)^2}
+ \ge c_1 q\lambda
+\]
+for an absolute $c_1>0$. For large $q$ the increment of $I_1$ on
+each full block is therefore at least $2hT\lambda$, by
+\eqref{eq:ell-block}. The partial block change $O(hT)$ tends to
+zero. Before reaching $v$ the first action stays above $u-O(hT)$,
+and the exact level $L=\ell_h$ keeps $I_2=\alpha I_1+O(h)$.
+Thus there is no exit before the target or $T_*$.
+If $v$ had not been reached by $T_*$, the completed blocks would
+already give an increase exceeding $v-u$, a contradiction.
+This proves the excursion estimate.
+
+\paragraph{Consequences in two and three degrees of freedom.}
+In two degrees of freedom take $\nu=1$, with $C=0$ for $H_\alpha$ and $C=(1+\alpha I_1+I_2)^7$
+for $\widehat H_\alpha$. First choose $u$ small and $v$
+large for the prescribed radii. Condition \eqref{eq:very-good-ratios}
+provides reduced approximants with arbitrarily large denominators
+satisfying the estimate, since reducing the fraction only decreases
+its denominator and the ratio is irrational. The residual assertion
+follows by intersecting over positive integers $k,m$ the open dense
+sets $\bigcup_{q\ge m}\{\alpha:\operatorname{dist}(q\alpha,\mathbb Z)
+<e^{-kq}\}$ and removing the rationals. The set has measure zero, because on each bounded
+interval the sets $\operatorname{dist}(q\alpha,\mathbb Z)<e^{-q}$ have total length $O(e^{-q})$
+at denominator $q$, and the first Borel--Cantelli lemma applies. Since $B>0$, the zero
+level of $H_\alpha$ is $L=0$. There the field is $B X_L$ and preserves both actions.
+
+In three degrees of freedom, permute the prescribed frequencies as
+$(\nu_1,-\nu_2,\omega_3)$ with $\nu_1,\nu_2>0$ and put
+$\nu_3=|\omega_3|$. Take
+\[
+ s=\nu_3 I_3,\qquad
+ L=(1+s)\nu_1 I_1-\nu_2 I_2,\qquad
+ H=\omega_3 I_3+LB+L^2 .
+\]
+The third action is conserved. Choose $s>0$ arbitrarily small
+so that $\alpha=(1+s)\nu_1/\nu_2$ is rational of sufficiently
+large denominator, and apply the estimate at $\Delta=0$ with
+$\nu=\nu_2$, $C=1$. The third angle is obtained by integrating
+$H_{I_3}$ along this finite orbit. This gives the required excursion.
+
+There is no cubic term, and nonresonance makes the quartic normal
+form the angular average of the quartic part. This is
+$\nu_1\nu_3 I_1 I_3+(\nu_1 I_1-\nu_2 I_2)^2$, whose action Hessian
+has determinant $-2\nu_2^2(\nu_1\nu_3)^2$.
+Thus the formal frequency map has no nontrivial linear annihilator.
+Density one of real analytic KAM tori at zero now follows from
+Eliasson, Fayad and Krikorian \cite[Theorem~1.4]{EFK}.
+
+For rational coefficients take $\nu_1=\sqrt2$, $\nu_2=1$ and
+$\omega_3=\sqrt3$ and substitute $z_j=(\nu_j q_j-i p_j)/\sqrt{\nu_j}$
+by a symplectic rescaling. Now $\nu_j I_j=(\nu_j^2 q_j^2+p_j^2)/2$,
+$\operatorname{Im}(z_j^2)=-2q_jp_j$ and
+$I_j\operatorname{Re}(z_j^2)=(\nu_j^4q_j^4-p_j^4)/(2\nu_j^2)$
+are rational polynomials, as is $I_j^2$. The frequencies are
+Diophantine since the norm of each nonzero integer combination
+in $\mathbb Q(\sqrt2,\sqrt3)$ is a nonzero integer and its other
+three conjugates are bounded by a constant times the coefficient norm.
+This frequency vector and this argument are those of \cite[Section~1]{Chen3}.
+
+\paragraph{Complete versions.}
+In either active Hamiltonian \eqref{eq:active-ell} choose
+$C=(1+\nu_1 I_1+\nu_2 I_2)^7$, taking $(\nu_1,\nu_2)=(\alpha,1)$
+in two degrees of freedom. The excursion proof is unchanged and
+the quartic normal form in three degrees is unchanged. Put
+$R_0=1+I_1+I_2$. Along each solution of fixed reduced energy $h$,
+the quadratic formula gives
+\[
+ |L|\le B/C+\sqrt{|h|/C}=O_h(R_0^{-3})
+\]
+since $B=O(R_0^4)$ and $C$ is comparable to $R_0^7$.
+The derivatives $|\partial_{\theta_j}B|$ are $O(R_0^4)$, so
+$|\dot I_j|=O_h(R_0)$ for the active actions, with the same estimate
+on the axes by continuity. Gronwall's inequality excludes finite-time
+escape in either direction. The degrees are at most $14+4$ and
+$14+8$, respectively. In this variant the preserved branch $L=0$
+need not exhaust the zero level in two degrees of freedom.
+No assertion of an individual unbounded trajectory is needed.
+
+\section{KAM stability of the two-degree examples}
+
+We complete the proof of Theorem~\ref{thm:two}(b): the unstable equilibrium also has density one of
+KAM tori in each example above with two degrees of freedom. We give the calculation since
+the quartic term alone does not imply this.
+
+Write $\omega=(\alpha,-1)$ and $L=\omega\cdot I$.
+Let $\delta=0$ for the degree-ten example and $\delta=1$ for the
+complete version. With degrees measured in $(q,p)$, the homogeneous
+terms of orders four and six are
+\[
+ H_4=LF+\delta L^2,\qquad
+ H_6=L B^{[4]}+7\delta L^2(\alpha I_1+I_2),
+ \qquad F=2\sum_{j=1}^2 I_j\sin(2\theta_j),
+\]
+where $B^{[4]}$ is the quartic term of $B$.
+Angle averages satisfy
+$\langle B^{[4]}\rangle=\langle F^2\rangle=2(I_1^2+I_2^2)$.
+For $\{A,D\}=A_\theta\cdot D_I-A_I\cdot D_\theta$ put
+\[
+ G=\sum_{j=1}^2\frac{I_j}{\omega_j}\cos(2\theta_j),\qquad \chi=LG .
+\]
+This generator is polynomial in Cartesian coordinates, and
+$\{\chi,L\}=-LF$. Apply the formal Lie transform
+$\exp(\{\chi,\cdot\})$. Its quartic term is $\delta L^2$.
+The sextic normal term is the average of
+$H_6+\frac12\{\chi,LF\}+\delta\{\chi,L^2\}$, because the
+nonconstant angular modes can be removed by a sextic generator.
+There are no odd terms at these orders.
+The last bracket has zero mean. Since
+$\{G,F\}=-4\sum I_j/\omega_j$ and
+$\langle G\{L,F\}\rangle=\langle F\{G,L\}\rangle=-\langle F^2\rangle$
+by integration by parts, the sextic term reduces to
+\[
+ L^2\left[-2(I_1/\alpha-I_2)+7\delta(\alpha I_1+I_2)\right].
+\]
+The linear form inside the brackets is independent of $L$ unless
+$\alpha^2=1/(1+7\delta)$. The first exceptional ratio is rational,
+and the second is quadratic irrational, so neither satisfies the
+two-degree hypotheses. For the quadratic case the distance to a
+rational $p/q$ near the ratio is bounded below by a constant times
+$q^{-2}$ by factoring $8(p/q)^2-1$.
+
+A constant vector annihilating the formal frequency map must
+annihilate $L$ by the quadratic part, and then the displayed linear
+form by the sextic part. It is therefore zero. The nondegenerate
+case of \cite[Theorem~1.4]{EFK} applies, as claimed.
+
+\section{The sharp criterion in two degrees of freedom}\label{sec:ell-stable}
+
+For irrational $\alpha>0$ the condition \eqref{eq:very-good-ratios}
+is also necessary for Lyapunov instability of both two-degree
+examples above. We prove this for $H=LB+CL^2$ with
+$L=\alpha I_1-I_2$ and $C=0$ or $C=(1+\alpha I_1+I_2)^7$.
+
+\paragraph{Normalization in the energy parameter.}
+Assume the limsup in \eqref{eq:very-good-ratios} is finite.
+Write $\omega=(\alpha,-1)$. There is $D>0$ such that
+$|k\cdot\omega|\ge e^{-D|k|_1}$ for all nonzero $k\in\mathbb Z^2$,
+by increasing $D$ to handle the finitely many small denominators
+in the first coordinate. Near the origin and for small $h$ of either sign, $H=h$ means
+$L=\ell_h$ with the small root $\ell_h=2h/(B+\sqrt{B^2+4Ch})$ of $B\ell+C\ell^2=h$. The other root,
+when $C>0$, is close to $-B/C$ and does not occur there, because $B$ and $C$ are close to one
+and $L$ is close to zero. Since $\sqrt{B^2+4Ch}>0$ there for both signs of $h$, the flows of $H$ on $H=h$
+and of $L-\ell_h$ on its zero level have the same orbits in the same direction. The reduction is
+\[
+ K=L-\ell_h=L-hW+h^2 C W^3+O(h^3),\qquad W=1/B.
+\]
+For a compact action box sufficiently near zero the angles can
+be complexified to a strip of any preassigned finite width by
+choosing the box small enough. Indeed each $B_j$ equals
+$1+2I_j^2+2I_j\sin(2\theta_j)+2I_j^2\cos(2\theta_j)$,
+so the coefficients extend even to a complex action polydisc
+centered at zero, with $B$ uniformly close to one there.
+
+Use the bracket $\{F,G\}=F_\theta G_I-F_I G_\theta$, with dot
+products understood. For $W=\sum_k W_k(I)e^{ik\cdot\theta}$ the
+constant term is one. Solve $\{L,\chi\}=W-1$ by taking
+$\chi_k=-W_k/(i k\cdot\omega)$ for $k\ne0$, $\chi_0=0$.
+Pulling back $K$ by the time-$h$ flow of $\chi$ gives first-order
+term $-1$ and second-order term $C W^3-\{W,\chi\}/2$.
+Remove the oscillatory part of the latter by a second transformation
+of the same kind at time $h^2$. Both divisions converge normally
+with strip loss $D+1$ apiece by exponential Fourier decay.
+Start, for example, at width $4D+12$ and take smaller action
+polydiscs and strips for differentiations and the short flows.
+Thus in new canonical coordinates, again denoted $I,\theta$, we have
+\begin{align}
+ K_{\rm new}&=L-h+h^2 Z(I)+O(h^3),\label{eq:ell-normal}\\
+ Z(I)&=C\langle W^3\rangle-\frac12
+ \sum_{k\ne0}\frac{(k\cdot\partial_I)(W_k W_{-k})}{k\cdot\omega}.
+ \label{eq:ell-twist}
+\end{align}
+Here brackets $\langle\cdot\rangle$ denote angular mean. The
+formula follows by pairing the modes $k,-k$ in $\{W,\chi\}$.
+All estimates hold on a common complex neighborhood for small real
+$h$. We use the coordinate changes on fixed strictly positive
+action boxes, where for small $h$ they are $O(|h|)$ from the identity.
+
+\paragraph{The twist.}
+Let $J=I_1$ and $Z_0(J)=Z(J,\alpha J)$.
+For $k=2(m,n)$ the product in \eqref{eq:ell-twist} is
+$u_1^{|m|}u_2^{|n|}$ with $u_j=I_j^2/(1+I_j^2)$.
+All other modes vanish. The pure modes in the sum with its
+prefactor give exactly $-2(I_1/\alpha-I_2)$, since
+$\sum_{m\ge1}u_j^m=I_j^2$.
+For $C=0$ the first mixed terms come from $(m,n)=(1,\pm1)$
+and their negatives. They give
+\[
+ Z_0(J)=-2(1/\alpha-\alpha)J
+ -2\alpha\left(\frac{\alpha+1}{\alpha-1}
+              +\frac{\alpha-1}{\alpha+1}\right)J^3+O(J^5).
+\]
+Indeed the two numerators after differentiation are
+$2I_1 I_2^2\pm2I_1^2 I_2$ to lowest order, and the denominators
+are $\alpha\mp1$ after cancelling the common factor two.
+The cubic coefficient is nonzero. In the complete example the
+additional term on this ray has quadratic coefficient
+$84\alpha^2+6(1+\alpha^2)>0$, since
+$\langle B_j^{-3}\rangle=1+6I_j^2+O(I_j^3)$ by expansion and the
+two angular means multiply. In both cases $Z_0''(J)\ne0$
+throughout a sufficiently small punctured positive interval.
+
+\paragraph{A barrier on every small nonzero energy.}
+Fix $u>0$ small. On $u/2\le J\le 3u$, use \eqref{eq:ell-normal}
+on a box about $I_2=\alpha J$, with $I_2>0$. The equation
+$K_{\rm new}=0$ solves for
+\[
+ I_2=\alpha J-h+h^2Z_0(J)+O(h^3),
+\]
+and $-\dot\theta_2=1+O(h^2)>0$.
+Taking $-\theta_2$ as time gives a periodic Hamiltonian system
+for $(\theta_1,J)$ with Hamiltonian equal to this solved value
+of $I_2$, by implicit differentiation of $K_{\rm new}=0$.
+Its one-turn map $P_h$ is therefore exact symplectic for
+$J\,d\theta_1$, and
+\[
+ P_h(\theta_1,J)=
+ (\theta_1+2\pi\alpha+2\pi h^2 Z_0'(J),J)+O(h^3).
+\]
+The error is uniform in a fixed complex neighborhood, by the
+analytic flow over a bounded time.
+
+For $m=\lceil h^{-2}\rceil$ we have, on a smaller fixed complex
+neighborhood of the annulus $u\le J\le2u$,
+\[
+ P_h^m(\theta_1,J)=
+ (\theta_1+2\pi m\alpha+2\pi Z_0'(J),J)+O(|h|).
+\]
+Indeed the action changes by $O(m|h|^3)=O(|h|)$ over all
+intermediate iterates, and its effect on the summed shifts is
+$O(mh^2|h|)$. To justify staying in the complex domain, first
+choose the imaginary action width so small that
+$2\pi m h^2 |\operatorname{Im} Z_0'(J)|$ stays below a quarter of
+the available angle width, using reality on the real interval.
+Take the initial angle in a half-width strip. The same estimates
+up to first exit then exclude exit for small $|h|$.
+
+Moser's invariant curve theorem gives an essential invariant
+graph $\Gamma$ of $P_h^m$ in $u<J<2u$. We use the analytic twist
+theorem of Siegel and Moser \cite[Sections~32--34]{SM} in
+the formulation of Legoll, Luskin and Moeckel \cite[Theorem~3.1]{Twist},
+at a single interior Diophantine rotation number.
+Indeed if there were a sequence of failures with $h\to0$, pass
+to a subsequence with the fractional parts of $m\alpha$ convergent in $[0,1]$. Subtract
+$2\pi\lfloor m\alpha\rfloor$ from the lifted angle, which does not change the map on the annulus. The displayed
+maps then converge on a fixed complex neighborhood to a fixed
+integrable twist with derivative $2\pi Z_0''$ bounded away from
+zero. Write $\zeta$ for the limit of the fractional parts along
+the subsequence. On a closed subinterval of $(u,2u)$, so short that $2\pi Z_0'$ varies by at most
+one on it, make the analytic change $y=2\pi(\zeta+Z_0'(J))/\gamma$, where $\gamma\in(0,1]$
+is chosen so the image interval has length one. The limiting shift
+is $\gamma y$, the changes and inverses extend to fixed complex
+neighborhoods, and the perturbations tend uniformly to zero there
+after shrinking. The open interval of rotation numbers contains a
+quadratic irrational, which satisfies the required Diophantine inequality with exponent two and a
+sufficiently small fixed constant.
+The intersection property, unchanged by this radial reparametrization,
+follows from exactness: a
+disjoint essential circle and its image would bound an annulus of
+positive area while having equal integrals of $J\,d\theta_1$.
+For continuous graphs one obtains the same property by approximating
+by smooth graphs, since disjointness persists under small uniform
+perturbations. This proves existence for all sufficiently small
+$0<|h|$, without uniformity of a small-divisor theorem in frequency.
+
+The iterate alone gives the barrier. Suppose there were a passage
+from $J=3u/4$ to $J=9u/4$ staying in the intervening annulus.
+Sample it at the first section hit and thereafter every $m$ turns.
+Each partial block changes $J$ by $O(|h|)$ since in
+\eqref{eq:ell-normal} the angular dependence is $O(h^3)$.
+The samples therefore start below $\Gamma$ and end above it
+(a shorter passage is equally impossible). Yet $P_h^m$ maps the
+connected region below $\Gamma$ in $[3u/4,9u/4]$ into the lower
+side of its complement in the cylinder: the image avoids $\Gamma$
+by injectivity and contains points below $u$ by the partial block
+bound. The iterates exist throughout this enlarged real annulus by
+the same bound and the margin in $[u/2,3u]$.
+
+For the quantifiers, let $U$ be a prescribed neighborhood of zero, shrunk so that $B+CL\ge\frac12$ on $U$. Then $|I_2-\alpha I_1|=|L|\le2|h|$ on the part of $H=h$ in $U$. Choose $u>0$ so small that the set
+\[
+ G=\{I_1\le3u,\ |I_2-\alpha I_1|\le u\}
+\]
+lies in $U$ and the preceding results apply to $u$. Then choose $h_0>0$ with $2h_0<u$ such that the barrier exists for $0<|h|\le h_0$ and the canonical changes, which move actions by $O(|h|)$ on the fixed positive box, move them by less than $u/8$. A solution with $0<|h|\le h_0$ that starts in $G$ with $I_1<u/2$ can leave $G$ only through $I_1=3u$. At $I_1=u/2$ we have $J<3u/4$, and at $I_1=3u$ we have $J>9u/4$. The solution would then contain the forbidden passage in $J$. For $h=0$ we have $L=0$ on $U$, and the actions are constant there. Thus every solution that starts in the neighborhood of zero given by $I_1<u/2$, $|I_2-\alpha I_1|<u$ and $|H|<h_0$ stays in $G\subset U$. This proves Lyapunov stability, and with it the remaining direction of Theorem~\ref{thm:two}(a).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Chen2} B.~Chen, \emph{An unstable analytic elliptic equilibrium in two degrees of freedom}, \href{https://github.com/bochencs/pc0701-analytic-2dof-unstable-nonresonant-elliptic/blob/21dac08b91f838831819893dad4ab4db5f968be6/PROOF.md}{PC-701, proof at revision 21dac08b91f8}, 2026.
+\bibitem{Chen3} B.~Chen, \emph{A rational Hamiltonian with an unstable Diophantine elliptic equilibrium}, \href{https://github.com/bochencs/pc4682-diophantine-elliptic-instability-3dof/blob/abfd44fccca38fe4753bd02c6f68f4f62dda86da/PROOF.md}{PC-4682, proof at revision abfd44fccca3}, 2026.
+\bibitem{EFK} L.~H.~Eliasson, B.~Fayad and R.~Krikorian, \emph{KAM-tori near an analytic elliptic fixed point}, Regul. Chaotic Dyn. \textbf{18} (2013), no.~6, 801--831, \href{https://arxiv.org/abs/1401.5748}{arXiv:1401.5748}.
+\bibitem{Fayad} B.~Fayad, \emph{Lyapunov unstable elliptic equilibria}, J. Amer. Math. Soc. \textbf{36} (2023), 81--106.
+\bibitem{FPSS} B.~Fayad, J.~Paradela, M.~Saprykina and T.~M.~Seara, \emph{On the density of Lyapunov unstable elliptic equilibria}, \href{https://arxiv.org/abs/2609.03722}{arXiv:2609.03722}, 2026.
+\bibitem{Trujillo} F.~Trujillo, \emph{Lyapunov instability in KAM stable Hamiltonians with two degrees of freedom}, J. Mod. Dyn. \textbf{19} (2023), 363--383, \href{https://arxiv.org/abs/1912.12851}{arXiv:1912.12851}.
+\bibitem{Twist} F.~Legoll, M.~Luskin and R.~Moeckel, \emph{Non-ergodicity of the Nos\'e--Hoover thermostatted harmonic oscillator}, Arch. Ration. Mech. Anal. \textbf{184} (2007), no.~3, 449--463, \href{https://arxiv.org/abs/math/0511178v2}{arXiv:math/0511178v2}.
+\bibitem{SM} C.~L.~Siegel and J.~K.~Moser, \emph{Lectures on Celestial Mechanics}, Springer, 1971.
+\end{thebibliography}
+
+\end{document}
